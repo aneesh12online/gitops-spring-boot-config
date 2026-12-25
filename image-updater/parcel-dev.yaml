@@ -14,6 +14,6 @@ spec:
     - namePattern: parcel-api-dev
       images:
         - alias: api
-          imageName: ghcr.io/aneesh12online/parcel-api:~1
+          imageName: ghcr.io/aneesh12online/gitops-spring-boot/parcel-api:~1
           commonUpdateSettings:
             updateStrategy: semver

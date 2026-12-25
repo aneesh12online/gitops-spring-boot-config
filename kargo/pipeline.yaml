@@ -7,7 +7,7 @@ metadata:
 spec:
   subscriptions:
     - image:
-        repoURL: ghcr.io/aneesh12online/parcel-api
+        repoURL: ghcr.io/aneesh12online/gitops-spring-boot/parcel-api
         imageSelectionStrategy: SemVer
         constraint: ^1.0.0
 ---
@@ -34,8 +34,8 @@ spec:
             path: ./repo/envs/dev/parcel-api
             images:
               - image: localhost:5001/parcel-api
-                newName: ghcr.io/aneesh12online/parcel-api
-                tag: ${{ imageFrom("ghcr.io/aneesh12online/parcel-api").Tag }}
+                newName: ghcr.io/aneesh12online/gitops-spring-boot/parcel-api
+                tag: ${{ imageFrom("ghcr.io/aneesh12online/gitops-spring-boot/parcel-api").Tag }}
         - uses: git-commit
           config:
             path: ./repo
@@ -68,8 +68,8 @@ spec:
             path: ./repo/envs/staging/parcel-api
             images:
               - image: localhost:5001/parcel-api
-                newName: ghcr.io/aneesh12online/parcel-api
-                tag: ${{ imageFrom("ghcr.io/aneesh12online/parcel-api").Tag }}
+                newName: ghcr.io/aneesh12online/gitops-spring-boot/parcel-api
+                tag: ${{ imageFrom("ghcr.io/aneesh12online/gitops-spring-boot/parcel-api").Tag }}
         - uses: git-commit
           config:
             path: ./repo
