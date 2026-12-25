@@ -1,0 +1,57 @@
+# Replaces the Deployment: the same pod template, plus a release strategy.
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: parcel-api
+spec:
+  replicas: 4
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: parcel-api
+  strategy:
+    canary:
+      steps:
+        - setWeight: 25
+        - pause: {duration: 20s}
+        - analysis:
+            templates:
+              - templateName: error-rate
+            args:
+              - name: canary-hash
+                valueFrom:
+                  podTemplateHashValue: Latest
+        - setWeight: 50
+        - pause: {duration: 20s}
+  template:
+    metadata:
+      labels:
+        app: parcel-api
+    spec:
+      containers:
+        - name: parcel-api
+          image: localhost:5001/parcel-api:1.0.0
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: DB_HOST
+              value: postgres
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef: {name: parcel-db, key: username}
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: parcel-db, key: password}
+            - name: PARCEL_FAULTS_ERRORRATE
+              value: "0"
+          startupProbe:
+            httpGet: {path: /actuator/health/liveness, port: http}
+            periodSeconds: 3
+            failureThreshold: 40
+          readinessProbe:
+            httpGet: {path: /actuator/health/readiness, port: http}
+            periodSeconds: 3
+          resources:
+            requests: {cpu: 50m, memory: 320Mi}
+            limits: {memory: 448Mi}

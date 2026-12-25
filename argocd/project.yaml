@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: parcel
+  namespace: argocd
+spec:
+  description: Everything that belongs to the Parcel system
+  sourceRepos:
+    - http://gitea:3000/parcel/parcel-config.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: parcel-*
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

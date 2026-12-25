@@ -1,0 +1,41 @@
+# One Application for every envs/<env>/<component> folder in the repository.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: parcel
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: http://gitea:3000/parcel/parcel-config.git
+        revision: main
+        directories:
+          - path: envs/*/*
+  template:
+    metadata:
+      name: '{{.path.basename}}-{{index .path.segments 1}}'
+      labels:
+        env: '{{index .path.segments 1}}'
+    spec:
+      project: parcel
+      source:
+        repoURL: http://gitea:3000/parcel/parcel-config.git
+        targetRevision: main
+        path: '{{.path.path}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'parcel-{{index .path.segments 1}}'
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true
+  # Production waits for a person. Everything else syncs by itself.
+  templatePatch: |
+    {{- if ne (index .path.segments 1) "prod" }}
+    spec:
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+    {{- end }}

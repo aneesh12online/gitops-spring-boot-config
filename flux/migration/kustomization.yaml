@@ -1,0 +1,5 @@
+resources:
+  - ../../apps/parcel-api/migration
+images:
+  - name: localhost:5001/parcel-api
+    newTag: "1.0.0"

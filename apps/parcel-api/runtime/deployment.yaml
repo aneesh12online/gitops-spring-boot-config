@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parcel-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: parcel-api
+  template:
+    metadata:
+      labels:
+        app: parcel-api
+    spec:
+      containers:
+        - name: parcel-api
+          image: localhost:5001/parcel-api
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: DB_HOST
+              value: postgres
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef: {name: parcel-db, key: username}
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: parcel-db, key: password}
+            # Migrations run in their own Job, not at application start.
+            - name: SPRING_FLYWAY_ENABLED
+              value: "false"
+            - name: SPRING_CONFIG_ADDITIONAL_LOCATION
+              value: file:/config/
+          volumeMounts:
+            - name: config
+              mountPath: /config
+          startupProbe:
+            httpGet: {path: /actuator/health/liveness, port: http}
+            periodSeconds: 3
+            failureThreshold: 40
+          livenessProbe:
+            httpGet: {path: /actuator/health/liveness, port: http}
+          readinessProbe:
+            httpGet: {path: /actuator/health/readiness, port: http}
+            periodSeconds: 3
+          resources:
+            requests: {cpu: 100m, memory: 384Mi}
+            limits: {memory: 512Mi}
+      volumes:
+        - name: config
+          configMap:
+            name: parcel-api-config

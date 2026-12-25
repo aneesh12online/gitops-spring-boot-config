@@ -1,0 +1,22 @@
+apiVersion: v1
+data:
+    password: ENC[AES256_GCM,data:Vf+Rr3e5zsXS2nkrDT+Ey1XMm+s=,iv:Hw7EsmRFbDQTwgn+hO/szUlQiRTONoNZVc2v7Pjeg/c=,tag:1fSA7jrxrWD2TxYWSRMDKw==,type:str]
+    username: ENC[AES256_GCM,data:dYF25vpte+4=,iv:zEp6r+nd5eprFKnzgFYH1IVY7NsyOUQWeqkHfsPPAOo=,tag:6L5ICMT7LLCqYKANmJXfNg==,type:str]
+kind: Secret
+metadata:
+    name: parcel-db
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBYTE9mbktDVEtuU1dpVXhU
+            MklQUjc2UENqaWQzdUFCak1ITEtwOXViS1E4CmJvZDdsREZXUnM2cjFnZzUvRkRu
+            SU40RW1PZU9vYVk5amIwM2RWTXZFUzQKLS0tIFdWeTMwWlZjcWNQYUNJenMyMGpp
+            K21EUEJQWStZMXRFOFlFOXlxaFFJRHMKP+mH+SAWx9W92PNZ/ugwHN6lsu/Tu92h
+            cmqwIn0XhSbaWDGgdAIUeuReuV/ReS7ZcpZyQVR9qR6ck1TkBt5mgg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age12d4td3f3m5dyqsp77awwrdrrvpxtyez68kpzvcmv3ttq0y723cysupql6s
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-24T23:39:03Z"
+    mac: ENC[AES256_GCM,data:ZcCOX28VIkEONSudHTNRyVjgIG7BcTyPUeJbhYgslY3vaHfEBjR5i1vcY+4aIMIKb47EOTkM2nqTRQq/8//0LErDG80fC+k9gCXA9p7YEIRz0yfL7l09igbB8N7K8BUtzZtCtQ//Cys890aMQsMuPDz2sT4MB2K3EKDTdBUEyio=,iv:FBpsumczSoEVblqweHHaPyQnSiuAl7ssB3tGxQg0eZ0=,tag:9VAtOhfliWOvjKuKs9SMoQ==,type:str]
+    version: 3.13.3

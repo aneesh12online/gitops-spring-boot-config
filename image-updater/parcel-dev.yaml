@@ -1,0 +1,19 @@
+# Schema-checked against the Image Updater 1.5 CRD. Not run.
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: parcel-dev
+  namespace: argocd
+spec:
+  writeBackConfig:
+    method: git
+    gitConfig:
+      branch: main
+      writeBackTarget: kustomization
+  applicationRefs:
+    - namePattern: parcel-api-dev
+      images:
+        - alias: api
+          imageName: ghcr.io/aneesh12online/parcel-api:~1
+          commonUpdateSettings:
+            updateStrategy: semver

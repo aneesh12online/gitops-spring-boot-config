@@ -1,0 +1,3 @@
+parcel:
+  banner: "Parcel tracking, now with GitOps"
+  notify-url: http://notify-service

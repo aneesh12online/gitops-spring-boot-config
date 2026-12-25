@@ -1,0 +1,6 @@
+namespace: parcel-staging
+resources:
+  - ../../../apps/notify-service/base
+images:
+  - name: localhost:5001/notify-service
+    newTag: "1.0.0"

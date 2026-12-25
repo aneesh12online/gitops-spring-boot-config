@@ -1,0 +1,79 @@
+# Schema-checked against the Kargo 1.12 CRDs. Not run.
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Warehouse
+metadata:
+  name: parcel-api
+  namespace: parcel
+spec:
+  subscriptions:
+    - image:
+        repoURL: ghcr.io/aneesh12online/parcel-api
+        imageSelectionStrategy: SemVer
+        constraint: ^1.0.0
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: dev
+  namespace: parcel
+spec:
+  requestedFreight:
+    - origin: {kind: Warehouse, name: parcel-api}
+      sources: {direct: true}
+  promotionTemplate:
+    spec:
+      steps:
+        - uses: git-clone
+          config:
+            repoURL: https://github.com/aneesh12online/gitops-spring-boot-config.git
+            checkout:
+              - branch: main
+                path: ./repo
+        - uses: kustomize-set-image
+          config:
+            path: ./repo/envs/dev/parcel-api
+            images:
+              - image: localhost:5001/parcel-api
+                newName: ghcr.io/aneesh12online/parcel-api
+                tag: ${{ imageFrom("ghcr.io/aneesh12online/parcel-api").Tag }}
+        - uses: git-commit
+          config:
+            path: ./repo
+            message: "dev: new parcel-api image"
+        - uses: git-push
+          config:
+            path: ./repo
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: staging
+  namespace: parcel
+spec:
+  requestedFreight:
+    - origin: {kind: Warehouse, name: parcel-api}
+      sources:
+        stages: [dev]
+  promotionTemplate:
+    spec:
+      steps:
+        - uses: git-clone
+          config:
+            repoURL: https://github.com/aneesh12online/gitops-spring-boot-config.git
+            checkout:
+              - branch: main
+                path: ./repo
+        - uses: kustomize-set-image
+          config:
+            path: ./repo/envs/staging/parcel-api
+            images:
+              - image: localhost:5001/parcel-api
+                newName: ghcr.io/aneesh12online/parcel-api
+                tag: ${{ imageFrom("ghcr.io/aneesh12online/parcel-api").Tag }}
+        - uses: git-commit
+          config:
+            path: ./repo
+            message: "staging: promote parcel-api"
+        - uses: git-push
+          config:
+            path: ./repo

@@ -1,0 +1,4 @@
+# What Argo CD applies: the migration hook and the application.
+resources:
+  - ../migration
+  - ../runtime

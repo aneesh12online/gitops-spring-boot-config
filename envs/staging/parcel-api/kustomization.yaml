@@ -1,0 +1,9 @@
+namespace: parcel-staging
+resources:
+  - ../../../apps/parcel-api/base
+images:
+  - name: localhost:5001/parcel-api
+    newTag: "1.0.0"
+replicas:
+  - name: parcel-api
+    count: 2

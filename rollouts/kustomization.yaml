@@ -1,0 +1,8 @@
+namespace: parcel-canary
+resources:
+  - ../apps/postgres/base
+  - service.yaml
+  - prometheus.yaml
+  - analysis.yaml
+  - rollout.yaml
+  - load.yaml

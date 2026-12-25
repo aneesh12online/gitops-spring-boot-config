@@ -1,0 +1,24 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: notify-service
+  namespace: flux-system
+spec:
+  interval: 1m
+  targetNamespace: parcel-flux
+  releaseName: notify-service
+  chart:
+    spec:
+      chart: ./charts/parcel-service
+      sourceRef:
+        kind: GitRepository
+        name: parcel-config
+      reconcileStrategy: Revision
+  values:
+    name: notify-service
+    image:
+      tag: "1.0.0"
+  upgrade:
+    remediation:
+      retries: 2
+      strategy: rollback

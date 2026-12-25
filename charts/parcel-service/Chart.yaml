@@ -1,0 +1,4 @@
+apiVersion: v2
+name: parcel-service
+description: A small Spring Boot service
+version: 0.1.0

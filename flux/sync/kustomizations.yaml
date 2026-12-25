@@ -1,0 +1,58 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: postgres
+  namespace: flux-system
+spec:
+  interval: 1m
+  sourceRef:
+    kind: GitRepository
+    name: parcel-config
+  path: ./flux/postgres
+  targetNamespace: parcel-flux
+  prune: true
+  wait: true
+  timeout: 3m
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: migration
+  namespace: flux-system
+spec:
+  interval: 1m
+  sourceRef:
+    kind: GitRepository
+    name: parcel-config
+  path: ./flux/migration
+  targetNamespace: parcel-flux
+  prune: true
+  wait: true
+  timeout: 3m
+  # A Job cannot be changed in place, so Flux recreates it.
+  force: true
+  dependsOn:
+    - name: postgres
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: parcel-api
+  namespace: flux-system
+spec:
+  interval: 1m
+  sourceRef:
+    kind: GitRepository
+    name: parcel-config
+  path: ./flux/parcel-api
+  targetNamespace: parcel-flux
+  prune: true
+  wait: true
+  timeout: 3m
+  dependsOn:
+    - name: migration

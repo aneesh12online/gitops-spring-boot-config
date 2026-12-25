@@ -1,0 +1,10 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: parcel-config
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: http://gitea:3000/parcel/parcel-config.git
+  ref:
+    branch: main

@@ -1,0 +1,25 @@
+# Is the new version failing more often than it may? Only canary pods count.
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: error-rate
+spec:
+  args:
+    - name: canary-hash
+  metrics:
+    - name: error-rate
+      initialDelay: 20s
+      interval: 15s
+      count: 4
+      failureLimit: 1
+      successCondition: len(result) > 0 && result[0] < 0.05
+      provider:
+        prometheus:
+          address: http://prometheus.parcel-canary.svc:9090
+          query: |
+            sum(rate(http_server_requests_seconds_count{
+              hash="{{args.canary-hash}}", uri="/api/parcels", status=~"5.."}[30s]))
+            or vector(0)
+            /
+            sum(rate(http_server_requests_seconds_count{
+              hash="{{args.canary-hash}}", uri="/api/parcels"}[30s]))

@@ -1,0 +1,17 @@
+# Steady traffic. Without traffic an error rate means nothing.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: load
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: load}
+  template:
+    metadata:
+      labels: {app: load}
+    spec:
+      containers:
+        - name: load
+          image: postgres:17-alpine
+          command: ["sh", "-c", "while true; do wget -q -O /dev/null http://parcel-api/api/parcels; sleep 0.2; done"]

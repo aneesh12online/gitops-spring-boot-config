@@ -1,0 +1,4 @@
+creation_rules:
+  - path_regex: flux/.*\.enc\.yaml$
+    encrypted_regex: ^(data|stringData)$
+    age: age12d4td3f3m5dyqsp77awwrdrrvpxtyez68kpzvcmv3ttq0y723cysupql6s
